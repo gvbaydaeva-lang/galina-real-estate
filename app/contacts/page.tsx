@@ -5,7 +5,7 @@ import styles from "./contacts.module.css";
 
 export const metadata: Metadata = { title: "Контакты Галины Санджиевой — брокер по недвижимости", description: "Свяжитесь с Галиной Санджиевой: подбор новостроек в Москве, Санкт-Петербурге и Краснодаре, покупка и продажа вторичного жилья в Элисте, консультации по ипотеке." };
 
-function ChannelIcon({ type }: { type: "telegram" | "max" | "whatsapp" | "phone" }) {
+function ChannelIcon({ type }: { type: "telegram" | "max" | "phone" }) {
   if (type === "telegram") return <Send size={20} aria-hidden="true" />;
   if (type === "phone") return <Phone size={20} aria-hidden="true" />;
   return <MessageCircle size={20} aria-hidden="true" />;
@@ -18,7 +18,6 @@ export default function ContactsPage() {
       <section data-contact-section="channels" className={styles.section} aria-labelledby="channels-title"><h2 id="channels-title">Выберите удобный способ связи</h2><p className={styles.sectionIntro}>Напишите мне в удобном мессенджере или оставьте заявку ниже. Коротко опишите задачу — я смогу предметнее обсудить вашу ситуацию.</p><div className={styles.channelGrid}>
         <a className={styles.channelCard} href="https://t.me/+79672232585"><span className={styles.channelIcon}><ChannelIcon type="telegram" /></span><span className={styles.channelLabel}>Telegram</span><span className={styles.channelAction}>Написать в Telegram ↗</span></a>
         <a className={styles.channelCard} href="https://max.ru/u/f9LHodD0cOLWgzDAA5lrM2Ptyrkv_1cTxLcSy2p4Y0BNniYt_Ur2D-cpTTY"><span className={styles.channelIcon}><ChannelIcon type="max" /></span><span className={styles.channelLabel}>MAX</span><span className={styles.channelAction}>Написать в MAX ↗</span></a>
-        <a className={styles.channelCard} href="https://wa.me/79672232585"><span className={styles.channelIcon}><ChannelIcon type="whatsapp" /></span><span className={styles.channelLabel}>WhatsApp</span><span className={styles.channelAction}>Написать в WhatsApp ↗</span></a>
         <a className={styles.channelCard} href="tel:+79672232585"><span className={styles.channelIcon}><ChannelIcon type="phone" /></span><span className={styles.channelLabel}>Телефон</span><span className={styles.channelAction}>+7 (967) 223-25-85 · Позвонить</span></a>
       </div></section>
       <section data-contact-section="inquiry" className={styles.section} aria-labelledby="inquiry-title"><div className={styles.formWrap}><div><h2 id="inquiry-title">Оставьте заявку на консультацию</h2></div><ContactsInquiryForm /></div></section>

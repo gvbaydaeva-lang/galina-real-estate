@@ -10,7 +10,8 @@ describe("ContactsPage", () => {
     expect(sections).toEqual(["channels", "inquiry", "geography", "closing"]);
     expect(markup).toContain("Давайте обсудим ваш вопрос по недвижимости");
     expect(markup).toContain('href="https://t.me/+79672232585"');
-    expect(markup).toContain('href="https://wa.me/79672232585"');
+    expect(markup).not.toContain("WhatsApp");
+    expect(markup).not.toContain("wa.me");
     expect(markup).toContain('href="tel:+79672232585"');
     expect(markup).toContain('href="https://max.ru/u/f9LHodD0cOLWgzDAA5lrM2Ptyrkv_1cTxLcSy2p4Y0BNniYt_Ur2D-cpTTY"');
     expect(markup).toContain("Написать в MAX ↗");

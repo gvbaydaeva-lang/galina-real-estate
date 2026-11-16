@@ -4,7 +4,7 @@ import { FormEvent, useMemo, useState } from "react";
 import styles from "@/app/contacts/contacts.module.css";
 
 type Topic = "new-build" | "buy-resale" | "sell-resale" | "mortgage" | "other" | "";
-type Channel = "phone" | "telegram" | "max" | "whatsapp" | "";
+type Channel = "phone" | "telegram" | "max" | "";
 type FormValues = { topic: Topic; city: string; name: string; phone: string; channel: Channel; contact: string; comment: string; consent: boolean };
 type Errors = Partial<Record<keyof FormValues, string>>;
 
@@ -62,7 +62,7 @@ export function ContactsInquiryForm() {
         <label>Город<select aria-label="Город" value={values.city} disabled={!cities.length} onChange={(event) => update("city", event.target.value)}><option value="">{cities.length ? "Выберите город" : "Выберите тему обращения"}</option>{cities.map((city) => <option value={city} key={city}>{city}</option>)}</select>{errors.city ? <span className={styles.error}>{errors.city}</span> : null}</label>
         <label>Ваше имя<input aria-label="Ваше имя" type="text" autoComplete="name" placeholder="Как к вам обращаться" value={values.name} onChange={(event) => update("name", event.target.value)} />{errors.name ? <span className={styles.error}>{errors.name}</span> : null}</label>
         <label>Телефон<input aria-label="Телефон" type="tel" autoComplete="tel" inputMode="tel" placeholder="+7 (___) ___-__-__" value={values.phone} onChange={(event) => update("phone", event.target.value)} />{errors.phone ? <span className={styles.error}>{errors.phone}</span> : null}</label>
-        <label>Удобный способ связи<select aria-label="Удобный способ связи" value={values.channel} onChange={(event) => update("channel", event.target.value as Channel)}><option value="">Выберите способ связи</option><option value="phone">Телефон</option><option value="telegram">Telegram</option><option value="max">MAX</option><option value="whatsapp">WhatsApp</option></select>{errors.channel ? <span className={styles.error}>{errors.channel}</span> : null}</label>
+        <label>Удобный способ связи<select aria-label="Удобный способ связи" value={values.channel} onChange={(event) => update("channel", event.target.value as Channel)}><option value="">Выберите способ связи</option><option value="phone">Телефон</option><option value="telegram">Telegram</option><option value="max">MAX</option></select>{errors.channel ? <span className={styles.error}>{errors.channel}</span> : null}</label>
         <label>Ник или контакт в мессенджере <span className={styles.optional}>необязательно</span><input type="text" autoComplete="off" placeholder="Если отличается от телефона" value={values.contact} onChange={(event) => update("contact", event.target.value)} /></label>
         <label className={styles.full}>Комментарий <span className={styles.optional}>необязательно</span><textarea rows={4} placeholder="Например: интересует двухкомнатная квартира в Краснодаре, бюджет до …" value={values.comment} onChange={(event) => update("comment", event.target.value)} /></label>
       </div>

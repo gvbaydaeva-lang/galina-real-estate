@@ -7,7 +7,7 @@
 .section { padding: 4.5rem 0; border-top: 1px solid var(--line); }
 .section h2 { max-width: 700px; margin: 0 0 1rem; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(1.76rem, 3.2vw, 3.2rem); font-weight: 400; letter-spacing: -.045em; line-height: 1; }
 .sectionIntro { max-width: 650px; color: var(--copy); line-height: 1.65; }
-.channelGrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8rem; margin-top: 2.5rem; }
+.channelGrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin-top: 2.5rem; }
 .channelCard { min-height: 170px; padding: 1.25rem; display: flex; flex-direction: column; gap: .7rem; border: 1px solid var(--line); background: var(--mist); text-decoration: none; }
 .channelCard:hover { background: var(--ink); color: #fff; }
 .channelCardDisabled { cursor: default; opacity: .78; }
